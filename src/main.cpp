@@ -25,8 +25,8 @@ int main() {
 
     ULONG max_res;
 
+    // new scope for dummy vars so we dont pollute the main scope with unused ones!
     {
-        // new scope for uhh dummy vars ya
         ULONG min_res, current_res;
         NTSTATUS result = NtQueryTimerResolution(&min_res, &max_res, &current_res);
         if (not NT_SUCCESS(result)) {
